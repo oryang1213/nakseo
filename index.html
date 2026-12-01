@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>오량갈틱폰</title>
-<meta name="description" content="친구들이랑 각자 폰으로 하는 그림 전화 게임">
+<title>오량끄적폰 - 친구랑 하는 그림 전화 게임</title>
+<meta name="description" content="오량끄적폰은 링크 하나로 친구들이랑 각자 폰으로 하는 그림 전화 게임이야. 문장 쓰고, 그리고, 맞히다 보면 완전 딴 그림이 돼. 로그인 없이 무료.">
+<link rel="canonical" href="https://oryang1213.github.io/nakseo/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="오량끄적폰">
+<meta property="og:title" content="오량끄적폰 - 친구랑 하는 그림 전화 게임">
+<meta property="og:description" content="오량끄적폰은 링크 하나로 친구들이랑 각자 폰으로 하는 그림 전화 게임이야. 문장 쓰고, 그리고, 맞히다 보면 완전 딴 그림이 돼. 로그인 없이 무료.">
+<meta property="og:url" content="https://oryang1213.github.io/nakseo/">
+<meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#ff6a3d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Jua&display=swap" rel="stylesheet">
@@ -175,7 +183,7 @@ button,label.btn{touch-action:manipulation}
 </head>
 <body>
 <div class="wrap">
-<header><div class="logo" aria-label="오량갈틱폰"><span class="l1">오량</span><span class="l2">갈틱폰</span></div><button id="leave" class="ghost" hidden>나가기</button></header>
+<header><div class="logo" aria-label="오량끄적폰"><span class="l1">오량</span><span class="l2">끄적폰</span></div><button id="leave" class="ghost" hidden>나가기</button></header>
 <div id="st" class="st"></div>
 
 <section id="home">
@@ -773,7 +781,7 @@ async function bookImage(g,b){
   const cv=document.createElement('canvas');cv.width=W;cv.height=TH;const x=cv.getContext('2d');
   const gr=x.createLinearGradient(0,0,W,TH);gr.addColorStop(0,'#ff6a3d');gr.addColorStop(1,'#ff4f5e');x.fillStyle=gr;x.fillRect(0,0,W,TH);
   x.fillStyle='#1d1a2f';rr(x,P+7,P+7,W-P*2,TH-P*2-10,26);x.fill();x.fillStyle='#fff';rr(x,P,P,W-P*2,TH-P*2-10,26);x.fill();x.lineWidth=4;x.strokeStyle='#1d1a2f';x.stroke();
-  x.fillStyle='#ff4f5e';x.font='22px '+F;x.fillText('오량갈틱폰',P+28,P+44);
+  x.fillStyle='#ff4f5e';x.font='22px '+F;x.fillText('오량끄적폰',P+28,P+44);
   x.fillStyle='#1d1a2f';x.font='40px '+F;x.fillText((nm[g.order[b]]||'누군가')+'의 책',P+28,P+94);
   let y=P+130;
   for(const it of items){
@@ -792,9 +800,9 @@ async function saveBookImg(g,b,btn){
   const lab=btn.textContent;btn.disabled=true;btn.textContent='만드는 중…';
   try{
     const cv=await bookImage(g,b),blob=await new Promise(r=>cv.toBlob(r,'image/png'));if(!blob)throw 0;
-    const name='오량갈틱폰_'+(names()[g.order[b]]||'책')+'.png',file=new File([blob],name,{type:'image/png'});
+    const name='오량끄적폰_'+(names()[g.order[b]]||'책')+'.png',file=new File([blob],name,{type:'image/png'});
     const dl=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},3000)};
-    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'오량갈틱폰'})}catch(e){if(e&&e.name==='NotAllowedError')dl()}}else dl();
+    if(matchMedia('(pointer:coarse)').matches&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:'오량끄적폰'})}catch(e){if(e&&e.name==='NotAllowedError')dl()}}else dl();
   }catch(e){status('이미지 만들기 실패했어. 다시 해봐!')}
   btn.disabled=false;btn.textContent=lab;
 }
